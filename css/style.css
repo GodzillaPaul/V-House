@@ -3695,13 +3695,66 @@ html, body {
     padding: 22px 14px !important;
   }
 
-  .brand-title { font-size: 20px !important; }
+  /* ── 重置 max-width:1024px 對 rail 造成的橫向底列佈局 ── */
+  .brand     { display: block !important; }
+  .rail-foot { display: block !important; font-size: 10px !important; line-height: 1.4 !important; }
+
+  .brand-title { font-size: 20px !important; letter-spacing: 0 !important; }
   .brand-copy  { display: none !important; }
-  .rail-nav    { margin-top: 20px !important; gap: 6px !important; }
-  .rail-item   { min-height: 68px !important; padding: 10px !important; grid-template-columns: 28px 1fr !important; }
-  .rail-item .rail-label b     { font-size: 13px !important; }
-  .rail-item .rail-label small { font-size: 11px !important; }
-  .rail-foot   { font-size: 10px !important; }
+
+  /* 強制恢復縱向排列（原 max-width:1024px 會把它設成 6-col grid） */
+  .rail-nav {
+    margin-top: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    border: 0 !important;
+    flex: 1 !important;
+  }
+
+  /* 強制恢復橫向 grid item（原 max-width:1024px 會設成 flex column） */
+  .rail-item {
+    display: grid !important;
+    grid-template-columns: 28px 1fr !important;
+    gap: 8px !important;
+    align-items: center !important;
+    flex-direction: unset !important;
+    justify-content: unset !important;
+    text-align: left !important;
+    min-height: 64px !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .rail-item .rail-num {
+    display: grid !important;
+    place-items: center !important;
+    width: 28px !important; height: 28px !important;
+    border-radius: 8px !important;
+    background: rgba(0,109,119,.10) !important;
+    font-size: 11px !important;
+    color: #006d77 !important;
+  }
+
+  .rail-item .rail-label b {
+    display: block !important;
+    font-size: 13px !important;
+    white-space: normal !important;
+    color: #34465c !important;
+  }
+
+  .rail-item .rail-label small {
+    display: block !important;
+    font-size: 11px !important;
+    color: #5f6f83 !important;
+    margin-top: 2px !important;
+  }
+
+  .rail-item.active .rail-num,
+  .rail-item:hover .rail-num {
+    background: rgba(0,109,119,.22) !important;
+    color: #006d77 !important;
+  }
 
   .stage {
     height: 100dvh !important;
