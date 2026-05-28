@@ -3338,3 +3338,434 @@ td {
 .live-note {
   color: #526579 !important;
 }
+
+
+/* ============================================================
+   全裝置橫式響應式修正（白底清晰版專用）v9-responsive
+   電腦・手機・平板 — 橫式介面操作優化
+   ============================================================ */
+
+/* 基礎：允許行動裝置捲動 */
+html, body {
+  overflow: auto !important;
+}
+/* 桌面維持鎖定 */
+@media (min-width: 901px) {
+  html, body { overflow: clip !important; }
+}
+
+/* ──────────────────────────────────────────────────────────
+   手機 / 小平板（≤ 900px）：恢復底部導覽列
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+  /* 覆蓋先前的 display:none，改成底部固定列 */
+  .rail {
+    display: block !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 9800 !important;
+    padding: 6px 8px !important;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom)) !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(16,32,51,.18) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -4px 18px rgba(16,32,51,.12) !important;
+  }
+
+  .brand, .rail-foot { display: none !important; }
+
+  .rail-nav {
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+    border: 0 !important;
+  }
+
+  .rail-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    min-height: 50px !important;
+    padding: 7px 4px !important;
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #5f6f83 !important;
+    text-align: center !important;
+    transform: none !important;
+  }
+
+  .rail-item .rail-num {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    color: #006d77 !important;
+    background: none !important;
+    border-radius: 0 !important;
+    place-items: unset !important;
+  }
+
+  .rail-item .rail-label b {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #34465c !important;
+    white-space: nowrap !important;
+  }
+
+  .rail-item .rail-label small { display: none !important; }
+
+  .rail-item.active,
+  .rail-item:hover {
+    background: #e6f4f5 !important;
+    color: #102033 !important;
+    border-color: rgba(0,109,119,.28) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .rail-item.active .rail-num,
+  .rail-item:hover .rail-num {
+    color: #006d77 !important;
+  }
+
+  .rail-item.active .rail-label b,
+  .rail-item:hover .rail-label b {
+    color: #102033 !important;
+  }
+
+  /* App shell：退出 grid，改 block 並留底部空間 */
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .stage {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .slide {
+    display: none;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 20px 16px 28px !important;
+    background: #f6f8fb !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  .slide.active { display: block !important; }
+
+  /* 全部 grid → 單欄 */
+  .hero-grid,
+  .concept-shell,
+  .tool-layout,
+  .calc-layout,
+  .route-grid,
+  .output-grid,
+  .concept-modules,
+  .viz-grid,
+  .client-snapshot,
+  .a-mortgage-grid,
+  .a-safety-grid,
+  .b-compare-grid,
+  .stress-grid,
+  .judge-metrics,
+  .detail-grid,
+  .plans-compare,
+  .home-story-hero,
+  .home-choice-panel,
+  .baseline-strip {
+    grid-template-columns: 1fr !important;
+  }
+
+  .client-lens { grid-template-columns: 1fr !important; }
+  .lens-flow   { grid-template-columns: 1fr !important; }
+  .lens-flow i { display: none !important; }
+
+  .module.wide { grid-column: auto !important; }
+  .input-panel { max-height: none !important; position: relative !important; top: auto !important; }
+
+  /* span 2 重置 */
+  .hero-result,
+  .bar-card,
+  .decision-card,
+  .viz-grid,
+  .proposal-actions,
+  .b-result-strip,
+  .b-delta-card {
+    grid-column: auto !important;
+  }
+
+  #toolB .output-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #toolB .b-compare-grid,
+  #toolB .b-result-strip,
+  #toolB .b-delta-card,
+  #toolB .decision-card,
+  #toolB .proposal-actions {
+    grid-column: auto !important;
+  }
+  #toolB .decision-card {
+    grid-template-columns: 1fr !important;
+  }
+  #toolB .stress-grid {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .tool-title { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+  .tool-stepper { max-width: none !important; }
+
+  .home-story-visual { min-height: 160px !important; }
+  .home-story-visual::after { font-size: 28px !important; }
+
+  /* 行動版 TopLine：不要 sticky */
+  .topline {
+    position: relative !important;
+    top: auto !important;
+    backdrop-filter: none !important;
+    background: transparent !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   手機橫式（≤ 900px + landscape）：緊湊排版
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 900px) and (orientation: landscape) {
+
+  .slide {
+    padding: 12px 14px 20px !important;
+  }
+
+  .slide-inner { gap: 10px !important; }
+
+  .topline { padding: 6px 0 10px !important; }
+
+  #toolA .topline,
+  #toolB .topline { display: none !important; }
+
+  .tool-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .tool-title h2  { font-size: 18px !important; }
+  .tool-title p   { font-size: 11px !important; }
+  .tool-home-btn  { display: none !important; }
+
+  .tool-stepper {
+    margin: 6px 0 8px !important;
+    max-width: none !important;
+  }
+  .tool-stepper button { min-height: 36px !important; font-size: 12px !important; }
+
+  .panel-title { margin-bottom: 8px !important; padding: 8px 10px !important; }
+  .panel-title h3 { font-size: 13px !important; }
+
+  .field { margin-bottom: 8px !important; padding: 8px 10px !important; }
+  .field label { font-size: 11px !important; margin-bottom: 3px !important; }
+
+  .input-wrap input,
+  .input-wrap select { padding: 7px 10px !important; font-size: 14px !important; }
+
+  .seg { margin-bottom: 8px !important; }
+  .seg button { padding: 6px 8px !important; min-height: 32px !important; font-size: 12px !important; }
+
+  .chip { padding: 5px 8px !important; font-size: 11px !important; }
+
+  .step-actions { margin-top: 8px !important; }
+  .step-actions .btn { min-height: 40px !important; padding: 8px 12px !important; }
+
+  .a-live-card { min-height: auto !important; padding: 14px !important; }
+  .a-live-card h3 { font-size: 15px !important; margin: 6px 0 10px !important; }
+  .live-metrics div { padding: 10px !important; border-radius: 12px !important; }
+  .live-metrics b   { font-size: 18px !important; }
+  .live-note { margin-top: 8px !important; font-size: 11px !important; }
+
+  .home-story-hero {
+    min-height: auto !important;
+    padding: 18px !important;
+  }
+  .home-story-copy h1 { font-size: clamp(22px,5vw,32px) !important; }
+  .home-story-lead    { font-size: 14px !important; margin-top: 10px !important; }
+  .home-story-body    { font-size: 13px !important; }
+  .home-story-visual  { min-height: 110px !important; }
+  .home-story-visual::after { font-size: 22px !important; }
+
+  .hero-result strong { font-size: clamp(28px,5vw,42px) !important; }
+  .stat b { font-size: 18px !important; }
+
+  .baseline-strip div { min-height: 62px !important; padding: 10px 12px !important; }
+  .baseline-strip b   { font-size: 18px !important; }
+
+  .plan-head   { padding: 12px 14px !important; min-height: auto !important; }
+  .plan-head h4 { font-size: 20px !important; }
+  .plan-lines  { padding: 10px 14px 2px !important; }
+  .plan-lines div { padding: 3px 0 !important; font-size: 13px !important; }
+  .plan-lines b { font-size: 14px !important; }
+  .plan-net    { padding: 10px 14px 12px !important; }
+  .plan-net strong { font-size: 26px !important; }
+
+  .advisor-result { gap: 10px !important; padding: 14px !important; }
+
+  /* 在景觀模式下，若螢幕夠寬仍顯示兩欄 plan */
+}
+
+/* ──────────────────────────────────────────────────────────
+   568px+ 手機橫式：key 區塊恢復兩欄
+   ────────────────────────────────────────────────────────── */
+@media (min-width: 568px) and (max-width: 900px) and (orientation: landscape) {
+
+  .a-mortgage-grid,
+  .a-safety-grid {
+    grid-template-columns: minmax(0,1fr) 220px !important;
+  }
+
+  .plans-compare,
+  .b-compare-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .baseline-strip {
+    grid-template-columns: repeat(3,1fr) !important;
+  }
+
+  .stress-grid,
+  .judge-metrics {
+    grid-template-columns: repeat(3,1fr) !important;
+  }
+
+  #toolB .output-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+  #toolB .b-compare-grid,
+  #toolB .b-result-strip,
+  #toolB .b-delta-card,
+  #toolB .decision-card,
+  #toolB .proposal-actions {
+    grid-column: span 3 !important;
+  }
+  #toolB .b-compare-grid { grid-template-columns: 1fr 1fr !important; }
+  #toolB .decision-card  { grid-template-columns: 1fr 1fr !important; }
+  #toolB .stress-grid    { grid-column: auto !important; grid-row: auto !important; }
+}
+
+/* ──────────────────────────────────────────────────────────
+   平板橫式（900–1180px）：sidebar 固定，stage 可捲動
+   ────────────────────────────────────────────────────────── */
+@media (min-width: 901px) and (max-width: 1180px) {
+
+  .app-shell {
+    display: grid !important;
+    grid-template-columns: 200px 1fr !important;
+    height: 100dvh !important;
+    overflow: clip !important;
+  }
+
+  .rail {
+    display: flex !important;
+    position: relative !important;
+    height: 100dvh !important;
+    width: auto !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    padding: 22px 14px !important;
+  }
+
+  .brand-title { font-size: 20px !important; }
+  .brand-copy  { display: none !important; }
+  .rail-nav    { margin-top: 20px !important; gap: 6px !important; }
+  .rail-item   { min-height: 68px !important; padding: 10px !important; grid-template-columns: 28px 1fr !important; }
+  .rail-item .rail-label b     { font-size: 13px !important; }
+  .rail-item .rail-label small { font-size: 11px !important; }
+  .rail-foot   { font-size: 10px !important; }
+
+  .stage {
+    height: 100dvh !important;
+    overflow: clip !important;
+    padding: 0 !important;
+  }
+
+  .slide {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: stable !important;
+    padding: 18px 20px !important;
+    border-radius: 0 !important;
+  }
+
+  /* 工具頁佈局 */
+  #toolA .tool-layout,
+  #toolB .tool-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .a-mortgage-grid,
+  .a-safety-grid {
+    grid-template-columns: minmax(0,1fr) 280px !important;
+    gap: 14px !important;
+  }
+
+  #toolB .b-property-page .a-mortgage-grid,
+  #toolB .b-safety-page .a-safety-grid {
+    grid-template-columns: minmax(0,1fr) 260px !important;
+  }
+
+  .plans-compare { grid-template-columns: 1fr 1fr !important; }
+  .judge-metrics { grid-template-columns: repeat(3,1fr) !important; }
+  .detail-grid   { grid-template-columns: repeat(2,1fr) !important; }
+  .stress-grid   { grid-template-columns: repeat(3,1fr) !important; }
+
+  .input-panel {
+    position: relative !important;
+    top: auto !important;
+    max-height: none !important;
+  }
+
+  .a-live-card {
+    position: sticky !important;
+    top: 12px !important;
+    min-height: 0 !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   大螢幕桌機 (> 1400px)：放寬 max-width
+   ────────────────────────────────────────────────────────── */
+@media (min-width: 1400px) {
+  .slide-inner { max-width: 1440px !important; }
+}
+
+/* ──────────────────────────────────────────────────────────
+   Portrait hint：直向時出現，橫向時自動隱藏
+   ────────────────────────────────────────────────────────── */
+@media (orientation: portrait) and (max-width: 900px) {
+  .portrait-hint { display: flex !important; }
+}
+@media (orientation: landscape) {
+  .portrait-hint { display: none !important; }
+}
